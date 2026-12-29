@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ITP Auto Ilioara</title>
+<meta name="description" content="Stație ITP autorizată RAR în București, Sector 3, Strada Ilioara 15. Prețuri, acte necesare, program și calculator pentru data următorului ITP.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:title" content="ITP Auto Ilioara">
+<meta property="og:description" content="Stație ITP autorizată RAR în București, Sector 3. Acte necesare, program și programare.">
+<meta name="theme-color" content="#d3a6f5">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&display=swap">
+<link rel="stylesheet" href="assets/stil.css">
+<link rel="preload" href="assets/three.min.js" as="script"><link rel="preload" href="assets/scena.js" as="script"><link rel="preload" href="assets/lume.js" as="script">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 40 40"><path d="M5 20h30" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M10 20a10 10 0 0 1 20 0Z" fill="#ff7d5c"/><path d="M12 26h16M16 31.500h8" stroke="#ff7d5c" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7.500 3.500H4.800A1.800 1.800 0 0 0 3 5.400C3.600 13.700 10.300 20.400 18.600 21a1.800 1.800 0 0 0 1.900-1.800v-2.700a1.600 1.600 0 0 0-1.200-1.500l-3-.8a1.600 1.600 0 0 0-1.600.5l-1 1.200a12.500 12.500 0 0 1-5.600-5.600l1.200-1a1.600 1.600 0 0 0 .5-1.600l-.8-3a1.600 1.600 0 0 0-1.500-1.200Z"/></symbol></svg>
+
+<header><div class="in">
+ <a class="logo" href="#sus"><svg aria-hidden="true"><use href="#lg"/></svg>ITP Auto Ilioara</a>
+ <nav id="nav" aria-label="Principal"><a href="#verificari">Ce verificăm</a><a href="#expira">Când expiră</a><a href="#preturi">Prețuri</a><a href="#acte">Acte</a><a href="#programare">Programare</a><a href="#contact">Contact</a></nav>
+ <a class="tl" href="tel:+40744329414" aria-label="Sună la 0744 329 414"><svg aria-hidden="true"><use href="#tel"/></svg><span>0744 329 414</span></a>
+ <button type="button" id="menu" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</div></header>
+
+<main>
+<section id="sus" aria-label="ITP Auto Ilioara">
+ <div id="scena"><div id="lume"></div>
+  <div class="st hero on" data-i="0"><h1><span>ITP Auto</span> <span>Ilioara</span></h1><p>Stație ITP autorizată RAR în București, Sector 3, pe Strada Ilioara&nbsp;15.</p></div>
+  <div class="jos"><a class="b p" href="tel:+40744329414"><svg aria-hidden="true"><use href="#tel"/></svg>Sună acum</a><a class="b" href="#programare">Fă o programare</a><p id="acum">Luni–vineri 11–20, sâmbătă 11–14</p></div>
+  <div class="st" data-i="1"><h2>Lumini și vizibilitate</h2><p>Un bec ars se schimbă în câteva minute. Aprinde-le pe toate acasă, înainte să pleci spre noi.</p><ul><li>Faza scurtă și faza lungă</li><li>Semnalizări și avarii</li><li>Stopuri și lămpi de ceață</li><li>Parbriz și ștergătoare</li></ul></div>
+  <div class="st" data-i="2"><h2>Frâne</h2><p>Contează cât de tare frânează mașina și cât de egal, pe stânga și pe dreapta.</p><ul><li>Frâna de serviciu, pe fiecare punte</li><li>Frâna de mână</li><li>Diferența dintre roți</li><li>Discuri, plăcuțe, conducte</li></ul></div>
+  <div class="st" data-i="3"><h2>Direcție și suspensie</h2><p>Căutăm jocuri, amortizoare obosite și anvelope tocite. Profilul are minimum 1,6&nbsp;mm.</p><ul><li>Volan, bielete, pivoți</li><li>Brațe și bucșe</li><li>Amortizoare și arcuri</li><li>Anvelope și jante</li></ul></div>
+  <div class="st" data-i="4"><h2>Noxe</h2><p>Măsurăm gazele cu motorul cald. Vino după câțiva kilometri de mers, nu direct din parcare.</p><ul><li>Gaze la benzină și GPL</li><li>Fum la motorină</li><li>Etanșeitatea evacuării</li><li>Scurgeri de ulei</li></ul></div>
+  <div class="st fin" data-i="5"><h2>Gata de drum</h2><p>Inspecția durează minimum 20 de minute și se înregistrează pe loc în sistemul RAR.</p></div>
+  <ol id="pasi" aria-label="Etapele verificării"><li><button type="button" data-i="1"><i></i>Lumini</button></li><li><button type="button" data-i="2"><i></i>Frâne</button></li><li><button type="button" data-i="3"><i></i>Suspensie</button></li><li><button type="button" data-i="4"><i></i>Noxe</button></li></ol>
+ </div>
+ <div id="drum" aria-hidden="true"><span id="verificari"></span></div>
+</section>
+
+<section id="suna" data-bg="#ffffff" aria-label="Telefon"><div class="in"><p>Sună-ne pentru o programare</p>
+ <a href="tel:+40744329414"><i><svg aria-hidden="true"><use href="#tel"/></svg></i><span>0744 329 414</span></a>
+</div></section>
+
+<section id="expira" class="s" data-bg="#ffffff"><div class="in">
+ <h2 class="t">Când îți expiră ITP-ul?</h2>
+ <div class="calc">
+  <form id="cf">
+   <fieldset><legend>Ce mașină ai?</legend><div class="seg"><label><input type="radio" name="tip" id="t1" value="p" checked><span>Personală</span></label><label><input type="radio" name="tip" id="t2" value="n"><span>Nouă, fără ITP</span></label><label><input type="radio" name="tip" id="t3" value="t"><span>Taxi, ridesharing</span></label></div></fieldset>
+   <div class="an" id="ran"><label for="an">Anul fabricației</label><output id="ano" for="an">2016</output><input type="range" id="an" min="1990" max="2026" value="2016"></div>
+   <div><label for="lu" id="lul">Ultimul ITP</label><div class="doi"><select id="lu" aria-label="Luna"></select><select id="ai" aria-label="Anul"></select></div></div>
+   <p class="mic">Am pus un exemplu. Schimbă-l cu datele tale.</p>
+  </form>
+  <div class="cer" id="cer" aria-live="polite">
+   <svg viewBox="0 0 640 330" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ffe2cf"/></linearGradient><radialGradient id="hg"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+    <path d="M60 300A260 260 0 0 1 580 300" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/><path id="arc" d="M60 300A260 260 0 0 1 580 300" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" pathLength="1"/>
+    <g id="soare"><circle r="74" fill="url(#hg)"/><circle r="25" fill="url(#sg)"/></g><path d="M0 300H640" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"/></svg>
+   <div class="rz"><p id="r1">Următorul ITP</p><strong id="r2">mai 2027</strong><p id="r3"></p></div>
+   <div class="ap" aria-hidden="true"></div>
+  </div>
+ </div>
+ <p class="mic lat">Calcul orientativ, după regulile din 2026: primul ITP la 3 ani de la înmatriculare, apoi la 2 ani, iar de la 12 ani vechime, anual. Taxi și ridesharing, la 6 luni. Data valabilă este cea trecută de stație la inspecție.</p>
+</div></section>
+
+<section id="preturi" class="s" data-bg="#e4e3fa"><div class="in pr">
+ <div class="pl"><h2 class="t">Prețuri</h2><div class="mare" aria-hidden="true"><span id="odo"></span><em>lei</em></div><p id="pn" aria-hidden="true"></p></div>
+ <div><ul id="lp"></ul><p class="mic">Sună-ne și îți spunem prețul pentru mașina ta.</p></div>
+</div></section>
+
+<section id="acte" class="s" data-bg="#ffffff"><div class="in">
+ <h2 class="t">Patru acte și poți porni la drum</h2>
+ <div id="ev" role="list">
+  <button type="button" role="listitem" class="ac a1"><span class="f"><i></i><i></i><i></i><u></u><u></u><u></u><u></u></span><b>Talonul</b><small>Certificatul de înmatriculare, în original.</small></button>
+  <button type="button" role="listitem" class="ac a2"><span class="f"><i></i><i></i><i></i><i></i><u></u><u></u><u></u></span><b>Cartea mașinii</b><small>CIV în original. La leasing, copia conformă de la firma de leasing.</small></button>
+  <button type="button" role="listitem" class="ac a3"><span class="f"><i></i><s></s><u></u><u></u><u></u></span><b>Buletinul</b><small>Al persoanei care aduce mașina la inspecție.</small></button>
+  <button type="button" role="listitem" class="ac a4"><span class="f"><i></i><u></u><u></u><u></u><s></s></span><b>Asigurarea RCA</b><small>Valabilă în ziua în care vii.</small></button>
+ </div>
+</div></section>
+
+<section id="programare" class="s" data-bg="#ffe3d5"><div class="in">
+ <h2 class="t">Scrie-ne când vii</h2>
+ <form id="pf"><p class="fr">Bună ziua! Aș vrea ITP pentru <span class="c"><label for="ma" class="vh">Mașina</label><input id="ma" maxlength="40" autocomplete="off" placeholder="Dacia Logan"></span>, <span class="c"><label for="zi" class="vh">Ziua</label><select id="zi"></select></span>, <span class="c"><label for="or" class="vh">Ora</label><select id="or"></select></span>.</p>
+ <div class="act"><a class="b p" id="sms" href="sms:+40744329414">Deschide în SMS</a><button class="b" type="button" id="cop">Copiază mesajul</button></div>
+ <p id="zis" role="status">Mesajul pleacă abia când îl trimiți tu, la 0744 329 414. Programarea e valabilă după ce îți confirmăm.</p></form>
+</div></section>
+
+<section id="contact"><div id="apus"></div>
+ <div class="in">
+  <div class="tn"><h2>Ne găsești pe Ilioara</h2><a id="nr" href="tel:+40744329414">0744 329 414</a></div>
+  <div class="dt">
+   <div><h3>Adresă</h3><p>Strada Ilioara 15<br>Sector 3, București</p><p class="lk"><a href="https://www.google.com/maps/search/?api=1&amp;query=ITP%20Auto%20Ilioara&amp;query_place_id=ChIJ_1T4mzX_sUARSqjmGexgE7U" target="_blank" rel="noopener">Google Maps</a><a href="https://waze.com/ul?ll=44.4113379,26.1605762&amp;navigate=yes" target="_blank" rel="noopener">Waze</a></p></div>
+   <div><h3>Program</h3><dl id="ore"></dl></div>
+   <div><h3>5 din 5 pe Google</h3><p>Nota din 36 de recenzii, decembrie 2026.</p><p class="lk"><a href="https://www.google.com/maps/search/?api=1&amp;query=ITP%20Auto%20Ilioara&amp;query_place_id=ChIJ_1T4mzX_sUARSqjmGexgE7U" target="_blank" rel="noopener">Citește recenziile</a></p></div>
+   <div><h3>Autorizație RAR</h3><p>Stația B0438 din registrul RAR.</p><p class="lk"><a href="https://prog.rarom.ro/listepublice/itp.asp?judet=bucuresti" target="_blank" rel="noopener">Verifică la RAR</a></p></div>
+  </div>
+  <footer><span>Marcat Tyres Trading SRL, CUI 30482610, J40/8676/2012</span><span><a href="https://anpc.ro" target="_blank" rel="noopener">ANPC</a></span><span>Site-ul nu pune cookie-uri și nu trimite date.</span></footer>
+ </div>
+</section>
+</main>
+<script src="assets/lenis.min.js"></script>
+<script src="assets/pagina.js"></script>
+</body>
+</html>
