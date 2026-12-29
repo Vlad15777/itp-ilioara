@@ -17,19 +17,9 @@ const liber=d=>['1-1','1-2','1-6','1-7','1-24','5-1','6-1','8-15','11-30','12-1'
  o.textContent=t;
  $('#ore').innerHTML=[['Luni–vineri',ORE[1],wd>0&&wd<6],['Sâmbătă',ORE[6],wd===6],['Duminică',ORE[0],wd===0]].map(([n,q,a])=>`<div class="${a?'az':''}"><dt>${n}</dt><dd>${q?fo(q[0])+'–'+fo(q[1]):'închis'}</dd></div>`).join('')}
 
-/* calculator */
-{const an=$('#an'),lu=$('#lu'),ai=$('#ai');an.max=P.year;lu.innerHTML=LU.map((l,i)=>`<option value="${i}">${l}</option>`).join('');ai.innerHTML=Array.from({length:8},(_,i)=>`<option>${P.year-i}</option>`).join('');lu.value=4;ai.value=P.year-1;
- const run=()=>{const tip=$('[name=tip]:checked').value,y=+an.value,m=+lu.value,Y=+ai.value,v=Y-y;
-  an.style.setProperty('--f',(y-an.min)/(an.max-an.min)*100+'%');$('#ano').textContent=y;$('#ran').hidden=tip!=='p';$('#lul').textContent=tip==='n'?'Prima înmatriculare':'Ultimul ITP';
-  if(tip==='p'&&v<0){$('#r1').textContent='Verifică anii';$('#r2').textContent='…';$('#r3').textContent='Ultimul ITP nu poate fi înainte de anul fabricației.';return}
-  const n=tip==='t'?6:tip==='n'?36:v>=12?12:24,k=Y*12+m+n,l=k-(P.year*12+P.month-1),f=cl(l/n);
-  $('#r1').textContent=tip==='n'?'Primul ITP':l<0?'A expirat în':'Următorul ITP';$('#r2').textContent=LU[k%12]+' '+Math.floor(k/12);
-  const de=l>=20?'de ':'';$('#r3').textContent=l>1?`Mai ai aproximativ ${l} ${de}luni.`:l===1?'Expiră luna viitoare. Programează-te de pe acum.':l===0?'Expiră luna aceasta. Sună-ne.':'Nu pleca la drum fără ITP. Sună-ne pentru o programare.';
-  anim(f);$('#cer').style.setProperty('--w',l<=2?1:0)};
- let cf=.0,tf=0,on=0;const pune=f=>{const q=Math.PI*(1-f);$('#soare').setAttribute('transform',`translate(${320+Math.cos(q)*260} ${300-Math.sin(q)*260})`);$('#arc').style.strokeDasharray=`${f} 2`};
- const pas=()=>{cf+=(tf-cf)*.07;if(Math.abs(tf-cf)<.0005){cf=tf;on=0}else requestAnimationFrame(pas);pune(1-cf)};
- function anim(f){tf=f;if(calm){cf=f;pune(1-f)}else if(!on){on=1;requestAnimationFrame(pas)}}
- $('#cf').oninput=run;$('#cf').onsubmit=e=>e.preventDefault();run()}
+/* comparația: se trage cu degetul sau cu mouse-ul. La prima vedere, linia se mișcă singură o dată */
+{const c=$('#cmp'),r=$('#cx'),pune=v=>c.style.setProperty('--x',v+'%');let atins=false;r.oninput=()=>{atins=true;pune(r.value)};r.onpointerdown=()=>{atins=true};
+ if(!calm)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const t0=performance.now(),d=2600;requestAnimationFrame(function f(t){if(atins)return;const k=cl((t-t0)/d),v=50+26*Math.sin(k*Math.PI*2)*(1-k*.35);pune(v);r.value=v;if(k<1)requestAnimationFrame(f)})},{threshold:.55}).observe(c)}
 
 /* prețurile vin din date.js */
 {const PR=window.STATIE.preturi;

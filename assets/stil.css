@@ -61,7 +61,7 @@ h1{font-weight:300;font-size:clamp(52px,10vw,158px);line-height:.95;letter-spaci
 /* secțiuni */
 .s{position:relative;padding-block:clamp(110px,14vw,220px)}.t{max-width:13em;margin-bottom:clamp(44px,6vw,90px)}
 .mic{font-size:15px;color:var(--soft)}.lat{max-width:78ch;margin-top:34px}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.t{animation:urca both ease-out;animation-timeline:view();animation-range:entry 0% cover 34%}@keyframes urca{from{opacity:.2;transform:translateY(80px);letter-spacing:.01em}}.cer,#pf{animation:creste both ease-out;animation-timeline:view();animation-range:entry 0% cover 36%}@keyframes creste{from{transform:translateY(90px) scale(.94)}}}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.t{animation:urca both ease-out;animation-timeline:view();animation-range:entry 0% cover 34%}@keyframes urca{from{opacity:.2;transform:translateY(80px);letter-spacing:.01em}}.cmp,#pf{animation:creste both ease-out;animation-timeline:view();animation-range:entry 0% cover 36%}@keyframes creste{from{transform:translateY(90px) scale(.94)}}}}
 
 /* numărul verde de după animație: se umple cu verde pe măsură ce apare */
 #suna{padding-block:clamp(90px,11vw,170px) clamp(20px,3vw,50px);text-align:center}#suna p{font-size:19px;font-weight:500}
@@ -70,22 +70,18 @@ h1{font-weight:300;font-size:clamp(52px,10vw,158px);line-height:.95;letter-spaci
 #suna i{--d:clamp(60px,6.4vw,98px);flex:none;display:grid;place-items:center;width:var(--d);height:var(--d);border-radius:50%;background:#12834f;color:#fff;animation:inel 3.4s ease-out infinite;transition:transform .7s var(--e)}#suna svg{width:calc(var(--d)*.44);height:calc(var(--d)*.44)}@keyframes inel{from{box-shadow:0 0 0 0 #12834f66}60%,to{box-shadow:0 0 0 26px #12834f00}}
 @media(hover:hover){#suna a:hover i{transform:rotate(-14deg) scale(1.06)}}@media(max-width:700px){#suna a{flex-direction:column}#suna span{font-size:clamp(38px,12vw,80px)}}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){#suna span{animation:verde both linear;animation-timeline:view();animation-range:entry 60% cover 45%}@keyframes verde{from{background-position:100% 0}to{background-position:0 0}}}}
-#expira{padding-top:clamp(90px,11vw,170px)}
 
-/* calculator */
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(34px,6vw,100px);align-items:center}
-#cf{display:grid;gap:36px}legend,#cf label[for]{font-weight:500;padding:0;display:block;margin-bottom:12px}
-.seg{display:flex;flex-wrap:wrap;gap:8px}.seg label{cursor:pointer}.seg input{position:absolute;opacity:0}.seg span{display:flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;border:1px solid #211a3d33;transition:background .5s,color .5s,border-color .5s}.seg input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}.seg input:focus-visible+span{outline:3px solid var(--cor2);outline-offset:3px}
-.an{position:relative}.an output{position:absolute;right:0;top:-10px;font-size:34px;font-weight:300;letter-spacing:-.03em}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ink) var(--f,70%),#211a3d26 0)}input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--ink) var(--f,70%),#211a3d26 0)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13px;border-radius:50%;background:var(--cor);border:5px solid #fff;box-shadow:0 6px 18px #211a3d40}input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--cor);border:5px solid #fff;box-shadow:0 6px 18px #211a3d40}
-.doi{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}select,input:not([type]){font:400 17px Onest,Arial,sans-serif;color:inherit}
-.doi select{height:56px;padding:0 18px;border-radius:18px;border:1px solid #211a3d33;background:#fff}
-.cer{--h1:#8fb6ee;--h2:#cfd4f4;--h3:#ffd9c6;position:relative;overflow:hidden;border-radius:36px;aspect-ratio:1/.94;max-height:680px;width:100%;isolation:isolate;background:linear-gradient(#8fb6ee,#cfd4f4 38%,#ffd9c6 62.5%)}
-.cer::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#5d4a92,#c5728a 38%,#ffb089 62.5%);opacity:var(--w,0);transition:opacity 1.2s}
-.cer svg{position:absolute;left:0;right:0;bottom:37.5%;width:100%;overflow:visible}.ap{position:absolute;inset:62.5% 0 0;background:linear-gradient(#fbdccf,#bdc8ee);z-index:-1}.ap::after{content:"";position:absolute;inset:0;background:linear-gradient(#f3a48c,#6d5798);opacity:var(--w,0);transition:opacity 1.2s}
-.rz{position:absolute;inset:65% 0 0;text-align:center;padding:0 20px;display:grid;align-content:center;gap:4px}.rz strong{font-weight:300;font-size:clamp(38px,5.2vw,76px);line-height:1.05;letter-spacing:-.045em}
-@media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}.cer{aspect-ratio:1/1.05;border-radius:28px}}
+/* beneficiile: aceeași mașină, cu ITP la timp și cu ITP expirat */
+#beneficii{padding-top:clamp(90px,11vw,170px)}
+.cmp{--x:50%;position:relative;overflow:hidden;isolation:isolate;border-radius:36px;aspect-ratio:2.19;background:#ffc0b0;color:var(--ink);user-select:none;-webkit-user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.rau{position:absolute;inset:0;color:#fff;clip-path:inset(0 0 0 var(--x))}
+.et{position:absolute;top:clamp(20px,3.4vw,48px);left:clamp(18px,3.4vw,48px);width:42%}.rau .et{left:auto;right:clamp(18px,3.4vw,48px);text-align:right}.et.bun{clip-path:none}
+.et p{font-weight:600;font-size:clamp(15px,1.3vw,19px)}.et strong{display:block;margin:4px 0 6px;font-weight:300;font-size:clamp(35px,6.4vw,100px);line-height:1;letter-spacing:-.055em;white-space:nowrap}.et span{display:block;font-size:clamp(15px,1.25vw,18px);line-height:1.4;text-wrap:balance}
+.mn{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff}.mn::after{content:"";position:absolute;left:50%;top:70%;width:56px;height:56px;border-radius:50%;transform:translate(-50%,-50%);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23211a3d' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8.500 7-5 5 5 5M15.500 7l5 5-5 5'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 10px 30px #211a3d59}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.cmp:has(:focus-visible){outline:3px solid var(--cor2);outline-offset:4px}
+.bnf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px clamp(24px,3.4vw,56px);margin-top:clamp(40px,4.6vw,72px)}.bnf h3{font-size:clamp(20px,1.7vw,25px);font-weight:500;letter-spacing:-.02em;line-height:1.25}.bnf p{margin-top:8px;color:var(--soft)}
+@media(max-width:1000px){.bnf{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.cmp{aspect-ratio:.8;border-radius:28px}.mn::after{top:84%}}@media(max-width:560px){.bnf{grid-template-columns:minmax(0,1fr);gap:26px}}
+select,input:not([type]){font:400 17px Onest,Arial,sans-serif;color:inherit}
 
 /* prețuri */
 .pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,6vw,100px);align-items:center}.pr .t{margin-bottom:30px}
