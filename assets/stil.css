@@ -127,3 +127,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;heigh
 footer{display:flex;flex-wrap:wrap;align-items:center;gap:4px 32px;margin-top:60px;padding-top:18px;border-top:1px solid #ffffff2e;font-size:15px;color:#cfc4e6}
 @media(max-width:900px){.dt{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.dt{grid-template-columns:minmax(0,1fr);gap:30px}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition-duration:.01s!important}}
+
+/* trecerea lină între pagini */
+@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.55s}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.leg a{color:var(--ink)}

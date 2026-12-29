@@ -3,8 +3,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],roo
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const LU=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'],ZI=['duminică','luni','marți','miercuri','joi','vineri','sâmbătă'];
 
-/* program, după ora Bucureștiului. Aici se schimbă orele: [deschidere, închidere] */
-const ORE=[null,[11,20],[11,20],[11,20],[11,20],[11,20],[11,14]],fo=t=>Math.floor(t)+(t%1?':30':':00');
+/* programul vine din date.js */
+const ORE=window.STATIE.ore,fo=t=>Math.floor(t)+(t%1?':30':':00');
 const P=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Bucharest',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(p=>[p.type,+p.value]));
 const azi=new Date(P.year,P.month-1,P.day),plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),wd=azi.getDay(),h=P.hour+P.minute/60;
 const paste=y=>{const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,m=Math.floor((d+e+114)/31);return new Date(y,m-1,(d+e+114)%31+14)};
@@ -31,8 +31,8 @@ const liber=d=>['1-1','1-2','1-6','1-7','1-24','5-1','6-1','8-15','11-30','12-1'
  function anim(f){tf=f;if(calm){cf=f;pune(1-f)}else if(!on){on=1;requestAnimationFrame(pas)}}
  $('#cf').oninput=run;$('#cf').onsubmit=e=>e.preventDefault();run()}
 
-/* prețuri. Pune suma în locul lui null, de exemplu 170. Unde e null apare „la telefon” */
-{const PR=[['Autoturisme pe benzină sau GPL',null],['Autoturisme pe motorină',null],['Autoutilitare sub 3,5 tone',null],['Motociclete',null],['Mopede și ATV-uri',null],['Revenire la ITP',null]];
+/* prețurile vin din date.js */
+{const PR=window.STATIE.preturi;
  const ul=$('#lp'),od=$('#odo');od.innerHTML='<span></span>'.repeat(3);const c=[...od.children];c.forEach(s=>s.innerHTML=Array.from({length:10},(_,i)=>`<b>${i}</b>`).join(''));
  ul.innerHTML=PR.map(([n,p])=>`<li><button type="button"><span>${n}</span><b>${p?p+' lei':'la telefon'}</b></button></li>`).join('');const bs=[...ul.querySelectorAll('button')];let cur=0;
  const pick=i=>{cur=i;const b=bs[i].parentNode;ul.style.setProperty('--py',b.offsetTop+'px');ul.style.setProperty('--ph',b.offsetHeight+'px');const v=PR[i][1];od.hidden=!v;od.nextElementSibling.textContent=v?'lei':'la telefon';od.parentNode.classList.toggle('tf',!v);const s=String(v||0).padStart(3,' ');c.forEach((e,j)=>{e.hidden=s[j]===' ';e.style.transform=`translateY(-${+s[j]||0}em)`});$('#pn').textContent=PR[i][0]};
@@ -82,6 +82,8 @@ function cadru(t){
  // dacă telefonul nu ține pasul, scade puțin rezoluția; dacă nu ajută, revine
  em+=(dt-em)*.06;if(++slow>45&&nf<4){if(inc&&em>inc*.93){L.lv/=.8;nf=9}else if(em>.0205){inc=em;nf++;L.lv*=.8}else inc=0;slow=0}}
 requestAnimationFrame(cadru);
+/* venind din altă pagină, direct la secțiunea cerută */
+if(location.hash.length>1)addEventListener('load',()=>{const t=document.getElementById(location.hash.slice(1));if(t){const y=t.getBoundingClientRect().top+scrollY;len?len.scrollTo(y,{immediate:true}):scrollTo(0,y)}});
 
 /* lumea 3D se încarcă după ce pagina e deja lizibilă */
 const js=f=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='assets/'+f;s.async=false;s.onload=ok;s.onerror=no;document.head.append(s)});
