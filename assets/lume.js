@@ -51,18 +51,20 @@ const shape=d=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.B
 const car=new T.Group(),shell=new T.Group();world.add(car);car.add(shell);
 /* modelul are o singură parte completă în spate: văzut de acolo, jumătatea bună e oglindită */
 R.localClippingEnabled=true;const pA=new T.Plane(new T.Vector3(0,0,1),99),pB=new T.Plane(new T.Vector3(0,0,-1),0),shell2=new T.Group();shell2.scale.z=-1;shell.add(shell2);
-const MT={},mat=m=>MT[m]??=material(m),pe=(k,m,p)=>MT[k+m]??=Object.assign(material(m),{clippingPlanes:[p]}),DC=data.masina,DR=data.roata;
+const MT={},mat=m=>MT[m]??=material(m),pe=(k,m,p)=>MT[k+m]??=Object.assign(material(m),{clippingPlanes:[p]}),DC=data.masina,DR=data.roata;LUME.sport(DC);
 for(const k in DC.parts){const m=k.split('|')[1];if(m==='placuta_text')continue; // placa rămâne albă
 const g=shape(DC.parts[k]);[[shell,pe('a_',m,pA)],[shell2,pe('b_',m,pB)]].forEach(([s,q])=>{const o=new T.Mesh(g,q);if(m==='geam'||m==='clar')o.renderOrder=3;s.add(o)})}
 const fill=new T.Group();shell.add(fill);{const B=(x,y,z,w,h,d,m)=>{const g=new T.BoxGeometry(w,h,d);g.setAttribute('ao',new T.BufferAttribute(new Float32Array(g.attributes.position.count).fill(1),1));const o=new T.Mesh(g,mat(m));o.position.set(x,y,z);fill.add(o)};
  let a=[9,9],b=[-9,-9];const q=DC.parts[Object.keys(DC.parts).find(k=>k.endsWith('|placuta'))].pos;for(let i=0;i<q.length;i+=3)if(q[i]>2){a=[Math.min(a[0],q[i]),Math.min(a[1],q[i+1])];b=[Math.max(b[0],q[i]),Math.max(b[1],q[i+1])]}
- if(b[0]>0)B(b[0]-.004,(a[1]+b[1])/2,0,.012,b[1]-a[1],.52,'placuta');B(3.60,.40,0,.36,.32,1.34,'rost')}
+ if(b[0]>0)B(b[0]-.004,(a[1]+b[1])/2,0,.012,b[1]-a[1],.52,'placuta');B(3.40,.47,0,.30,.26,1.20,'rost')}
 const geo={};for(const k in DR.parts)geo[k]=shape(DR.parts[k]);
 const spin=[],front={};
-[[0,.812,0],[2.9,.812,0],[0,-.812,Math.PI],[2.9,-.812,Math.PI]].forEach(([x,z,ry],w)=>{const g=new T.Group(),q=new T.Group();g.position.set(x,.365,z);g.rotation.y=ry;g.add(q);
+[[0,.812,0],[2.9,.842,0],[0,-.812,Math.PI],[2.9,-.842,Math.PI]].forEach(([x,z,ry],w)=>{const g=new T.Group(),q=new T.Group();g.position.set(x,.365,z);if(x)g.scale.z=1.14; // spatele are ampatament și roți mai late
+ g.rotation.y=ry;g.add(q);
  for(const k in geo){const[a,m]=k.split('|');if(m==='alb'||m==='cauciuc_litere')continue;const rot=['anvelopa','janta','prezoane','disc','butuc'].includes(a);if(w&&!rot&&a!=='etrier')continue;const o=new T.Mesh(geo[k],mat(m));
   if(!w){front[a]??=(()=>{const n=new T.Group();g.add(n);return n})();front[a].add(o)}else(rot?q:g).add(o)}
  car.add(g);spin.push([q,ry?-1:1])});
+for(const k of['amort_sus','arc'])if(front[k])front[k].position.y=-.06; // capota e mai joasă
 const nm=[];scene.traverse(o=>{if(o.material?.userData?.u)nm.push(o)});
 /* reflexia are materialele ei, mai simple: niciun material nu își mai schimbă programul de la un cadru la altul */
 const RM=new Map();for(const o of nm){const m=o.material;if(!RM.has(m)){const n=Object.keys(MT).find(k=>MT[k]===m).replace(/^[ab]_/,''),r=material(n,{refl:1});if(m.clippingPlanes)r.clippingPlanes=m.clippingPlanes;RM.set(m,r)}o.userData.m=m;o.userData.r=RM.get(m)}
@@ -72,7 +74,7 @@ const sh=DC.umbra,shade=new T.DataTexture(sh.d,sh.w,sh.h,T.RedFormat);shade.minF
 /* halouri și abur */
 const dot=softTex('dot'),spr=(c,x,y,z,s)=>{const o=new T.Sprite(new T.SpriteMaterial({map:dot,color:c,transparent:true,opacity:0,depthWrite:false,toneMapped:false}));o.position.set(x,y,z);o.scale.setScalar(s);return o};
 const HL=[[-.80,.640,.55,.95],[-.62,.655,.76,.6],[-.80,.640,-.55,.8]].map(a=>{const o=spr('#ffffff',...a);shell.add(o);return o});
-const ST=[[3.98,.80,.52,.7],[3.98,.80,-.52,.7]].map(a=>{const o=spr('#ff5a48',...a);shell.add(o);return o});
+const ST=DC.stopuri.flatMap(([x,y,z])=>[[x,y,z,.42],[x,y,-z,.42]]).map(a=>{const o=spr('#ff5a48',...a);shell.add(o);return o});
 const AB=Array.from({length:12},(_,i)=>{const o=spr('#ffffff',4,.3,.5,.3);o.userData.i=i/12;car.add(o);return o});
 
 /* apa: reflexia mașinii se randează separat, apoi e unduită */
@@ -141,14 +143,14 @@ function draw(p,dt,end){
  for(const[k,z,yy]of[['anvelopa',.88,0],['janta',1.14,0],['prezoane',1.42,0]])if(front[k]){front[k].position.z=ex*z}
  const br=roll-ex*2.2;for(const k of['anvelopa','janta','prezoane','disc','butuc'])if(front[k])front[k].rotation.z=br;for(const[g,k]of spin)g.rotation.z=roll*k;
  // suspensia: caroseria respiră
- const su3=end?0:cl(1-Math.abs(p-3)/.5);if(su3>.25){bobT+=dt}else bobT=0;const bob=calm?0:su3*(.030*Math.exp(-bobT*.55)*Math.cos(bobT*5.4)+.006*Math.sin(tt*1.8));shell.position.y=bob-.004;shell.rotation.z=bob*.16;
+ const su3=end?0:cl(1-Math.abs(p-3)/.5);if(su3>.25){bobT+=dt}else bobT=0;const bob=calm?0:su3*(.030*Math.exp(-bobT*.55)*Math.cos(bobT*5.4)+.006*Math.sin(tt*1.8));shell.position.y=bob-.032;shell.rotation.z=bob*.16;
  if(su3>.4&&bobT>0&&bobT<4&&Math.floor(bobT/1.16)!==Math.floor((bobT-dt)/1.16)){drop(0,.85,.6);drop(2.9,.85,.6)}
  // farurile, stopurile, aburul
  const d=L('d'),hl=end?0:cl(1-Math.abs(p-1)/.75),sl=end?1:cl(1-Math.abs(p-4)/.5)*.5+go*.5;
  for(const k of['a_','b_']){MT[k+'led'].emissiveIntensity=2+hl*9;MT[k+'led_mic'].emissiveIntensity=1.5+hl*5;MT[k+'stop'].emissiveIntensity=.35+sl*(end?3.2:2.2);for(const n of['led','led_mic','stop'])RM.get(MT[k+n]).emissiveIntensity=MT[k+n].emissiveIntensity}
  const sp=end||p>3.3;shell2.visible=sp;pA.constant=sp?.012:99;fill.visible=sp;
  HL.forEach((h,j)=>{h.material.opacity=hl*(.80+.06*Math.sin(tt*1.7+j));h.scale.setScalar([1.15,.75,.9][j]*(.7+.3*hl))});ST.forEach(h=>h.material.opacity=sl*(end?.5:.28));
- const ab=end?0:cl(1-Math.abs(p-4)/.45);for(const o of AB){const f=(tt*.16+o.userData.i)%1;o.visible=ab>.01;o.position.set(4.02+f*1.15,.27+f*f*.55,.50+Math.sin(f*5+o.userData.i*20)*.07);o.scale.setScalar(.14+f*.75);o.material.opacity=ab*Math.sin(Math.min(1,f*1.15)*Math.PI)*.34}
+ const ab=end?0:cl(1-Math.abs(p-4)/.45);for(const o of AB){const f=(tt*.16+o.userData.i)%1;o.visible=ab>.01;o.position.set(3.80+f*1.15,.34+f*f*.55,.53+Math.sin(f*5+o.userData.i*20)*.07);o.scale.setScalar(.14+f*.75);o.material.opacity=ab*Math.sin(Math.min(1,f*1.15)*Math.PI)*.34}
  // lumina de verificare
  const sx=[-1.6,-.75,.0,2.2,3.9,5][Math.min(5,i)],sy=[-1.6,-.75,.0,2.2,3.9,5][Math.min(5,i+1)],on=end?0:cl((p-.25)/.3)*cl((4.75-p)/.3),X=mix(sx,sy,u);
  G.scan.value.set(X,on*(.55+.45*Math.sin(Math.PI*cl((p-i-.1)/.8))));sc.position.x=X;sc.material.uniforms.k.value=on*(.45+.55*Math.sin(Math.PI*cl((p-i-.1)/.8)));sc.visible=on>.01;
