@@ -9,15 +9,14 @@
 <meta property="og:locale" content="ro_RO">
 <meta property="og:title" content="ITP Auto Ilioara">
 <meta property="og:description" content="Stație ITP autorizată RAR în București, Sector 3. Acte necesare, program și programare.">
-<meta name="theme-color" content="#d3a6f5">
+<meta name="theme-color" content="#bf9fe6">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300..700&display=swap">
-<link rel="stylesheet" href="assets/stil.css">
-<link rel="preload" href="assets/three.min.js" as="script"><link rel="preload" href="assets/scena.js" as="script"><link rel="preload" href="assets/lume.js" as="script">
+<link rel="preload" href="assets/fonts/cinzel-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/stil.css"><link rel="stylesheet" href="assets/rafinat.css">
+<link rel="preload" href="assets/three.min.js" as="script"><link rel="preload" href="assets/scena.js" as="script"><link rel="preload" href="assets/colonada.js" as="script"><link rel="preload" href="assets/oras.js" as="script"><link rel="preload" href="assets/lume.js" as="script">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 40 40"><path d="M5 20h30" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M10 20a10 10 0 0 1 20 0Z" fill="#ff7d5c"/><path d="M12 26h16M16 31.500h8" stroke="#ff7d5c" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 40 40"><path d="M5 20h30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10 20a10 10 0 0 1 20 0Z" fill="#c08a3a"/><path d="M12 26h16M16 31.500h8" stroke="#c08a3a" stroke-width="2.6" stroke-linecap="round"/></symbol>
 <symbol id="tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M7.500 3.500H4.800A1.800 1.800 0 0 0 3 5.400C3.600 13.700 10.300 20.400 18.600 21a1.800 1.800 0 0 0 1.900-1.800v-2.700a1.600 1.600 0 0 0-1.200-1.500l-3-.8a1.600 1.600 0 0 0-1.600.5l-1 1.200a12.500 12.500 0 0 1-5.600-5.600l1.200-1a1.600 1.600 0 0 0 .5-1.600l-.8-3a1.600 1.600 0 0 0-1.500-1.200Z"/></symbol></svg>
 
 <header><div class="in">
@@ -42,11 +41,11 @@
  <div id="drum" aria-hidden="true"><span id="verificari"></span></div>
 </section>
 
-<section id="suna" data-bg="#ffffff" aria-label="Telefon"><div class="in"><p>Sună-ne pentru o programare</p>
+<section id="suna" data-bg="#fffaf3" aria-label="Telefon"><div class="in"><p>Sună-ne pentru o programare</p>
  <a href="tel:+40744329414"><i><svg aria-hidden="true"><use href="#tel"/></svg></i><span>0744 329 414</span></a>
 </div></section>
 
-<section id="beneficii" class="s" data-bg="#ffffff"><div class="in">
+<section id="beneficii" class="s" data-bg="#fffaf3"><div class="in">
  <h2 class="t">Un ITP la timp te scapă de griji</h2>
  <div class="cmp" id="cmp">
   <picture><source media="(max-width:700px)" srcset="assets/img/bun-m.webp"><img src="assets/img/bun-d.webp" alt="" loading="lazy" draggable="false"></picture>
@@ -66,12 +65,12 @@
  <p class="mic lat">Amenda este de 9 până la 20 de puncte, calculată la valoarea din decembrie 2026, conform OUG 195/2002.</p>
 </div></section>
 
-<section id="preturi" class="s" data-bg="#e4e3fa"><div class="in pr">
+<section id="preturi" class="s" data-bg="#f6ebf1"><div class="in pr">
  <div class="pl"><h2 class="t">Prețuri</h2><div class="mare" aria-hidden="true"><span id="odo"></span><em>lei</em></div><p id="pn" aria-hidden="true"></p></div>
  <div><ul id="lp"></ul><p class="mic">Sună-ne și îți spunem prețul pentru mașina ta.</p><p class="lk leg"><a href="preturi.html">Vezi pagina de prețuri</a></p></div>
 </div></section>
 
-<section id="acte" class="s" data-bg="#ffffff"><div class="in">
+<section id="acte" class="s" data-bg="#fffaf3"><div class="in">
  <h2 class="t">Patru acte și poți porni la drum</h2>
  <div id="ev" role="list">
   <button type="button" role="listitem" class="ac a1"><span class="f"><i></i><i></i><i></i><u></u><u></u><u></u><u></u></span><b>Talonul</b><small>Certificatul de înmatriculare, în original.</small></button>
@@ -81,7 +80,7 @@
  </div>
 </div></section>
 
-<section id="programare" class="s" data-bg="#ffe3d5"><div class="in">
+<section id="programare" class="s" data-bg="#fde9d8"><div class="in">
  <h2 class="t">Scrie-ne când vii</h2>
  <form id="pf"><p class="fr">Bună ziua! Aș vrea ITP pentru <span class="c"><label for="ma" class="vh">Mașina</label><input id="ma" maxlength="40" autocomplete="off" placeholder="Dacia Logan"></span>, <span class="c"><label for="zi" class="vh">Ziua</label><select id="zi"></select></span>, <span class="c"><label for="or" class="vh">Ora</label><select id="or"></select></span>.</p>
  <div class="act"><a class="b p" id="sms" href="sms:+40744329414">Deschide în SMS</a><button class="b" type="button" id="cop">Copiază mesajul</button></div>

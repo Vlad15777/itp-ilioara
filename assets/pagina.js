@@ -25,7 +25,7 @@ const liber=d=>['1-1','1-2','1-6','1-7','1-24','5-1','6-1','8-15','11-30','12-1'
 {const PR=window.STATIE.preturi;
  const ul=$('#lp'),od=$('#odo');od.innerHTML='<span></span>'.repeat(3);const c=[...od.children];c.forEach(s=>s.innerHTML=Array.from({length:10},(_,i)=>`<b>${i}</b>`).join(''));
  ul.innerHTML=PR.map(([n,p])=>`<li><button type="button"><span>${n}</span><b>${p?p+' lei':'la telefon'}</b></button></li>`).join('');const bs=[...ul.querySelectorAll('button')];let cur=0;
- const pick=i=>{cur=i;const b=bs[i].parentNode;ul.style.setProperty('--py',b.offsetTop+'px');ul.style.setProperty('--ph',b.offsetHeight+'px');const v=PR[i][1];od.hidden=!v;od.nextElementSibling.textContent=v?'lei':'la telefon';od.parentNode.classList.toggle('tf',!v);const s=String(v||0).padStart(3,' ');c.forEach((e,j)=>{e.hidden=s[j]===' ';e.style.transform=`translateY(-${+s[j]||0}em)`});$('#pn').textContent=PR[i][0]};
+ const pick=i=>{cur=i;const b=bs[i].parentNode;ul.style.setProperty('--py',b.offsetTop+'px');ul.style.setProperty('--ph',b.offsetHeight+'px');const v=PR[i][1];od.hidden=!v;od.nextElementSibling.textContent=v?'lei':'la telefon';od.parentNode.classList.toggle('tf',!v);const s=String(v||0).padStart(3,' ');c.forEach((e,j)=>{e.hidden=s[j]===' ';const n=e.children[+s[j]||0],r=document.createRange();r.selectNodeContents(n);e.style.width=e.hidden?'':(r.getBoundingClientRect().width/parseFloat(getComputedStyle(od).fontSize)).toFixed(3)+'em';e.style.transform=`translateY(-${+s[j]||0}em)`});$('#pn').textContent=PR[i][0]};if(document.fonts)document.fonts.ready.then(()=>pick(cur));
  bs.forEach((b,i)=>{b.onclick=b.onfocus=()=>pick(i);b.onpointerenter=e=>e.pointerType==='mouse'&&pick(i)});new ResizeObserver(()=>pick(cur)).observe(ul)}
 
 /* actele se înclină după cursor */
@@ -59,9 +59,9 @@ let M=null,uy=-1,ur=null;const mas=()=>{const y=scrollY,t=e=>e.getBoundingClient
 function ui(y){
  if(!M)mas();if(y===uy)return ur;uy=y;const{dh,vh}=M,p=cl(y/(dh-vh)*5,0,5);
  st.forEach((e,i)=>{const d=p-i,o=i===5?cl((d+.42)/.3):cl((.40-Math.abs(d))/.17);const sch=e._o!==o||o>0;vis(e,o);if(!sch)return;if(!calm)e.style.transform=`translateY(${-d*(i?90:150)}px)`;if(i&&i<5)lis[i].forEach((l,j)=>l.style.setProperty('--v',cl((d+.26-j*.07)/.09)))});
- vis(jos,cl((.3-p)/.15));const a=cl((p-.55)/.2)*cl((4.6-p)/.2);vis($('#pasi'),a);bar.forEach((b,i)=>b.firstElementChild.style.setProperty('--f',cl(p-i-.5)));
+ vis(jos,cl((.3-p)/.15));const a=cl((p-.55)/.2)*cl((4.6-p)/.2);vis($('#pasi'),a);scena.style.setProperty('--vl',a);bar.forEach((b,i)=>b.firstElementChild.style.setProperty('--f',cl(p-i-.5)));
  scena.style.setProperty('--al',cl((y-(dh-vh*1.12))/(vh*.5)));
- let c='#ffffff';for(const[t,b]of M.sec)if(t-y<vh*.55)c=b;if(document.body.dataset.c!==c){document.body.dataset.c=c;document.body.style.backgroundColor=c}
+ let c='#fffaf3';for(const[t,b]of M.sec)if(t-y<vh*.55)c=b;if(document.body.dataset.c!==c){document.body.dataset.c=c;document.body.style.backgroundColor=c}
  const s_=calm?0:cl((M.ev-y-vh*.34)/(vh*.62));if(ev._s!==s_){ev._s=s_;ev.style.setProperty('--s',s_)}
  const ct=M.con-y;hd.classList.toggle('nite',ct<-70);if(Math.abs(y-ly)>6){hd.classList.toggle('up',y>ly&&y>vh*.5&&!hd.classList.contains('on'));ly=y}
  return ur={p,ct}}
@@ -81,5 +81,5 @@ const js=f=>new Promise((ok,no)=>{const s=document.createElement('script');s.src
  const mod=new Promise((ok,no)=>{let own=0,w;const sing=async()=>{if(own)return;own=1;w?.terminate();try{await js('lucru.js');for(const[n,f,v]of[['roata','roata.js','M_ROATA'],['masina','masina.js','M_MASINA']])if(!o[n]){await js(f);o[n]=await M_MODEL(window[v],q,0)}ok(o)}catch(e){no(e)}};
   try{w=new Worker('assets/lucru.js');const g=setTimeout(sing,5000);w.onerror=e=>{e.preventDefault?.();clearTimeout(g);sing()};
    w.onmessage=e=>{const d=e.data;if(d.ok){clearTimeout(g);const u=f=>new URL('assets/'+f,location.href).href;w.postMessage([['roata',u('roata.js'),'M_ROATA',q,0],['masina',u('masina.js'),'M_MASINA',q,0]])}else if(d.x)sing();else if(!own){o[d.n]=d.o;if(o.roata&&o.masina){w.terminate();ok(o)}}}}catch{sing()}});
- mod.catch(()=>{});await Promise.all(['three.min.js','scena.js','lume.js'].map(js));const l=await LUME.start(await mod,{calm});l.attach($('#lume'));l.draw(0,.001,false);await l.warm();L=window.LUMEA=l;requestAnimationFrame(()=>l.cv.classList.add('on'))}catch(e){console.warn('Scena 3D nu a pornit',e)}})();
+ mod.catch(()=>{});await Promise.all(['three.min.js','scena.js','colonada.js','oras.js','lume.js'].map(js));const l=await LUME.start(await mod,{calm});l.attach($('#lume'));l.draw(0,.001,false);await l.warm();L=window.LUMEA=l;requestAnimationFrame(()=>l.cv.classList.add('on'))}catch(e){console.warn('Scena 3D nu a pornit',e)}})();
 }

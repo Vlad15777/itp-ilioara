@@ -7,7 +7,7 @@ R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.CustomToneMapping;R.toneMappingE
 const cv=R.domElement;cv.setAttribute('aria-hidden','true');
 const C=h=>{const c=parseInt(h.slice(1),16);return new T.Vector3((c>>16)/255,(c>>8&255)/255,(c&255)/255)};
 /* patru momente: violet, răsărit, dimineață, apus. Pe rând: cer sus, cer mijloc, orizont, lumină, apă */
-const PAL=[['#ac93fb','#f2a2e4','#ffa48c','#ffd18a','#a9a4f4'],['#c2a4fb','#ffadd3','#ffb073','#ffdc85','#b0b2f8'],['#c2b2ff','#ffc0dc','#ffc695','#ffe6a0','#bccbfb'],['#24105f','#8f319d','#ff6a90','#ffcb6b','#3d2596']].map(a=>a.map(C));
+const PAL=[['#a88be6','#ee9fc4','#ffab80','#ffd584','#ab9ce2'],['#b99ae8','#fbabc0','#ffb972','#ffe08a','#b6a5e6'],['#c0a9ee','#ffbecb','#ffcc92','#ffe9a6','#c3b8ee'],['#230b3f','#7a2461','#ff8560','#ffd27a','#371a55']].map(a=>a.map(C));
 const SKY=`
 uniform vec3 cz,cm,ch,cs,cw;uniform vec3 sun;uniform float tm,dusk,sr,sk;
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -45,7 +45,8 @@ const scene=new T.Scene(),world=new T.Group(),cam=new T.PerspectiveCamera(28,1,.
 const key=new T.DirectionalLight('#fff1e4',1.1);key.position.set(-3,5,4);scene.add(key);
 
 /* mașina */
-const PAINT='#e9e9f4';LUME.DEF.vopsea_sus=[PAINT,.30,.24,1];LUME.DEF.vopsea_jos=[PAINT,.30,.24,1];LUME.DEF.cupru=['#c9ccd6',1,.24];LUME.DEF.etrier=['#ef5a3c',.3,.3,1];LUME.DEF.arc=['#ef5a3c',.3,.35,1];
+const PAINT='#f1ece6';LUME.DEF.vopsea_sus=[PAINT,.30,.24,1];LUME.DEF.vopsea_jos=[PAINT,.30,.24,1];LUME.DEF.cupru=['#e0b25c',1,.2];LUME.DEF.crom=['#ecc77c',1,.12];LUME.DEF.etrier=['#d9a441',.75,.25,1];LUME.DEF.arc=['#d9a441',.7,.3,1]; // finisaje aurii
+
 const shape=d=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(d.pos,3));g.setAttribute('normal',new T.BufferAttribute(d.nor,3));g.setAttribute('ao',new T.BufferAttribute(d.ao,1));g.setIndex(new T.BufferAttribute(d.idx,1));return g};
 const car=new T.Group(),shell=new T.Group();world.add(car);car.add(shell);
 /* modelul are o singură parte completă în spate: văzut de acolo, jumătatea bună e oglindită */
@@ -99,6 +100,9 @@ void main(){vec4 a=ip*vec4(u*2.-1.,1.,1.);vec3 d=normalize(a.xyz/a.w-cp);
 /* cerul și apa se desenează la rezoluție mai mică și se întind: sunt moi, nu se vede diferența */
 const bt=new T.WebGLRenderTarget(8,8,{depthBuffer:false}),bl=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:{t:{value:bt.texture}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,1.,1.);}',fragmentShader:'uniform sampler2D t;varying vec2 u;void main(){vec2 p=fract(gl_FragCoord.xy*vec2(.1234,.4562));p+=dot(p,p+45.32);gl_FragColor=vec4(texture2D(t,u).rgb+(fract(p.x*p.y)-.5)/200.,1.);}'})),bls=new T.Scene();bl.frustumCulled=false;bls.add(bl);
 
+/* sus, orașul roman de la orizont (pe ecranele înguste e rotit, ca în cadru să cadă o clădire); la apus, colonada */
+const ors=LUME.oras({su,cp:bu.cp.value,rot:innerWidth/innerHeight<.9?-19.5:0,calm});world.add(ors.g);
+const col=LUME.colonada({su,G,cp:bu.cp.value,gap:innerWidth/innerHeight<.9?.145:.365,calm:true});world.add(col.g);
 /* perdeaua de lumină care trece prin mașină */
 const sc=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{k:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float k;varying vec2 u;void main(){float e=smoothstep(0.,.22,u.x)*smoothstep(1.,.78,u.x)*pow(1.-u.y,1.7);gl_FragColor=vec4(1.,.93,.88,e*k*.42);}'}));
 sc.rotation.y=Math.PI/2;sc.scale.set(3.6,2.1,1);sc.position.y=1.05;world.add(sc);
@@ -155,14 +159,14 @@ function draw(p,dt,end){
  cam.position.set(tg.x-Math.sin(az)*Math.cos(el)*D,Math.max(.16,tg.y+Math.sin(el)*D),tg.z+Math.cos(az)*Math.cos(el)*D);cam.lookAt(tg);cam.near=Math.max(.05,D*.06);cam.far=D+60;
  const ox=mob?0:mix(a.o[0],b.o[0],u),oy=mob?-.12:mix(a.o[1],b.o[1],u);cam.setViewOffset(W,H,-W*ox,H*oy,W,H);cam.updateProjectionMatrix();cam.updateMatrixWorld();
  const sa=az+T.MathUtils.degToRad(-(mob?L('sx')*.35:L('sx'))),se=end?.040:mix(.034,.046,cl(d/2));su.sr.value=.070;su.sk.value=end?1:0 /* soarele apare doar la finalul paginii */;su.sun.value.set(Math.sin(sa)*Math.cos(se),Math.sin(se),-Math.cos(sa)*Math.cos(se));
- pal(d);scene.environment=end?envB:envA;R.toneMappingExposure=end?1.35:mix(1.35,1.7,cl(d));key.intensity=end?.25:mix(.5,1.2,cl(d));key.color.set(end?'#ffb08a':'#fff1e4');
+ ors.U.t.value=calm?99:I;ors.g.visible=!end;col.g.visible=!!end;pal(d);scene.environment=end?envB:envA;R.toneMappingExposure=end?1.35:mix(1.35,1.7,cl(d));key.intensity=end?.25:mix(.5,1.2,cl(d));key.color.set(end?'#ffb08a':'#fff1e4');
  bu.cx.value=x;bu.cp.value.copy(cam.position);bu.ip.value.multiplyMatrices(cam.matrixWorld,cam.projectionMatrixInverse);
  for(const o of nm)o.material.userData.nm&&o.material.userData.nm.value.copy(o.normalMatrix);
  G.flip.value=-1;world.scale.y=-1;world.updateMatrixWorld(true);sw('r');for(const o of AB)o.visible=false;const sv=sc.visible;sc.visible=false;R.setRenderTarget(rt);R.setClearColor(0,0);R.clear();R.render(scene,cam);sw('m');sc.visible=sv;for(const o of AB)o.visible=ab>.01;
  G.flip.value=1;world.scale.y=1;world.updateMatrixWorld(true);R.setRenderTarget(bt);R.render(bs,cam);R.setRenderTarget(null);R.clear();R.render(bls,cam);R.render(scene,cam)}
 /* încălzirea: piesele se compilează pe rând, cu pauze, înainte ca mașina să intre în cadru */
 async function warm(){R.debug.checkShaderErrors=false;const all=[];scene.traverse(o=>{if(o.isMesh||o.isSprite)all.push([o,o.visible,o.frustumCulled])});all.forEach(([o])=>{o.visible=false;o.frustumCulled=false});
- const gv=[shell2.visible,fill.visible];shell2.visible=fill.visible=true;const pz=()=>new Promise(r=>setTimeout(r,0)),st={r:rt,m:null};let t=performance.now();
+ const gv=[shell2.visible,fill.visible];shell2.visible=fill.visible=ors.g.visible=col.g.visible=true;const pz=()=>new Promise(r=>setTimeout(r,0)),st={r:rt,m:null};let t=performance.now();
  for(const k of['r','m']){sw(k);for(const[o]of all){o.visible=true;R.setRenderTarget(st[k]);R.render(scene,cam);o.visible=false;if(performance.now()-t>7){await pz();t=performance.now()}}}
  all.forEach(([o,v,f])=>{o.visible=v;o.frustumCulled=f});[shell2.visible,fill.visible]=gv;sw('m');R.setRenderTarget(null);draw(0,.001,false);await pz();I=calm?9:0;lastX=9;for(const r of rip)r.z=99}
 return{draw,warm,attach,size,cv,set lv(v){lv=v;dz=1},get lv(){return lv},replay(){I=0},get done(){return I>3.4}};
