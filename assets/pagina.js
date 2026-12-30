@@ -10,10 +10,10 @@ const azi=new Date(P.year,P.month-1,P.day),plus=(d,n)=>new Date(d.getFullYear(),
 const paste=y=>{const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,m=Math.floor((d+e+114)/31);return new Date(y,m-1,(d+e+114)%31+14)};
 const liber=d=>['1-1','1-2','1-6','1-7','1-24','5-1','6-1','8-15','11-30','12-1','12-25','12-26'].includes(d.getMonth()+1+'-'+d.getDate())||[-2,0,1,49,50].some(n=>+plus(paste(d.getFullYear()),n)===+d);
 {const o=$('#acum'),H=ORE[wd];let t;
- if(liber(azi))t='Azi e sărbătoare legală. Sună înainte să vii';
- else if(H&&h>=H[0]&&h<H[1]){o.classList.add('da');t='Deschis acum, până la '+fo(H[1])}
- else if(H&&h<H[0])t='Deschidem azi la '+fo(H[0]);
- else{let i=1;while(!ORE[plus(azi,i).getDay()]||liber(plus(azi,i)))i++;const d=plus(azi,i);t='Închis acum. Deschidem '+(i===1?'mâine':ZI[d.getDay()])+' la '+fo(ORE[d.getDay()][0])}
+ if(liber(azi))t='Azi e sărbătoare, sună înainte să vii';
+ else if(H&&h>=H[0]&&h<H[1]){o.classList.add('da');t='Suntem deschiși până la '+fo(H[1])}
+ else if(H&&h<H[0])t='Azi deschidem la '+fo(H[0]);
+ else{let i=1;while(!ORE[plus(azi,i).getDay()]||liber(plus(azi,i)))i++;const d=plus(azi,i);t='Acum e închis. Ne vedem '+(i===1?'mâine':ZI[d.getDay()])+', de la '+fo(ORE[d.getDay()][0])}
  o.textContent=t;
  $('#ore').innerHTML=[['Luni–vineri',ORE[1],wd>0&&wd<6],['Sâmbătă',ORE[6],wd===6],['Duminică',ORE[0],wd===0]].map(([n,q,a])=>`<div class="${a?'az':''}"><dt>${n}</dt><dd>${q?fo(q[0])+'–'+fo(q[1]):'închis'}</dd></div>`).join('')}
 
@@ -35,9 +35,9 @@ $$('.ac').forEach(a=>{a.onpointermove=e=>{if(e.pointerType!=='mouse'||calm)retur
 {const z=$('#zi'),o=$('#or'),d=[];for(let i=0;d.length<12;i++){const q=plus(azi,i),H=ORE[q.getDay()];if(H&&!liber(q)&&(i||h<H[1]-1))d.push(q)}
  z.innerHTML=d.map((q,i)=>`<option value="${i}">${ZI[q.getDay()]}, ${q.getDate()} ${LU[q.getMonth()]}</option>`).join('');
  const ore=()=>{const q=d[z.value],H=ORE[q.getDay()],v=o.value;let r='';for(let t=H[0];t<=H[1]-1;t++)if(+q!==+azi||t>h)r+=`<option value="${t}">la ora ${t}:00</option>`;o.innerHTML=r;if([...o.options].some(x=>x.value===v))o.value=v};
- const msg=()=>`Bună ziua! Aș vrea ITP pentru ${$('#ma').value.trim()||'mașina mea'}, ${z.selectedOptions[0].text}, ${o.selectedOptions[0].text}. Mulțumesc!`;
+ const msg=()=>`Bună ziua! Vin la ITP cu ${$('#ma').value.trim()||'mașina mea'}, ${z.selectedOptions[0].text}, ${o.selectedOptions[0].text}. Se poate? Mulțumesc!`;
  const lin=()=>{$('#sms').href='sms:+40744329414?&body='+encodeURIComponent(msg())};z.onchange=()=>{ore();lin()};o.onchange=lin;$('#ma').oninput=lin;ore();lin();$('#pf').onsubmit=e=>e.preventDefault();
- $('#cop').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(msg())}catch{ok=0}$('#zis').textContent=ok?'Mesaj copiat. Trimite-l prin SMS la 0744 329 414.':'Nu am putut copia. Textul este: '+msg()}}
+ $('#cop').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(msg())}catch{ok=0}$('#zis').textContent=ok?'Gata, l-am copiat. Trimite-l prin SMS la 0744 329 414.':'N-a mers copierea. Textul e: '+msg()}}
 
 /* undă în butoane */
 $$('.b').forEach(b=>b.addEventListener('pointerenter',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--x',e.clientX-r.left+'px');b.style.setProperty('--y',e.clientY-r.top+'px')}));
