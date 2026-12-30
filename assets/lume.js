@@ -78,7 +78,7 @@ const ST=DC.stopuri.flatMap(([x,y,z])=>[[x,y,z,.42],[x,y,-z,.42]]).map(a=>{const
 const AB=Array.from({length:12},(_,i)=>{const o=spr('#ffffff',4,.3,.5,.3);o.userData.i=i/12;car.add(o);return o});
 
 /* apa: reflexia mașinii se randează separat, apoi e unduită */
-const rt=new T.WebGLRenderTarget(8,8,{samples:small?0:2});
+const rt=new T.WebGLRenderTarget(8,8,{samples:4});
 const RP=8,rip=Array.from({length:RP},()=>new T.Vector4(0,0,99,0));let ri=0;
 const bu={...su,car:{value:rt.texture},ip:{value:new T.Matrix4()},cp:{value:new T.Vector3()},shd:{value:shade},box:{value:new T.Vector4(...sh.box)},cx:{value:0},cr:{value:0},rip:{value:rip},scan:G.scan,px:{value:new T.Vector2(1,1)}};
 const bg=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:bu,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,1.,1.);}',fragmentShader:SKY+`
@@ -119,7 +119,8 @@ const S=[
  {az:-88,el:3.2,s:3.3,m:1.1,t:[1.6,.75,0],d:2,sx:-14,o:[.02,-.10]}];
 const E_={az:-62,el:2.4,s:3.7,m:1.15,t:[1.9,.95,0],d:3,sx:1,o:[.20,-.20]};
 let W=0,H=0,host=null,lv=1,tt=0,mx=0,my=0,px=0,py=0,roll=0,I=calm?9:0,lastX=9,bobT=9,li=-1;const tg=new T.Vector3(),ray=new T.Vector3();
-const size=()=>{if(!host)return;W=host.clientWidth;H=host.clientHeight;if(!W||!H)return;const pr=Math.min(devicePixelRatio||1,W<820?1.5:1.75,Math.sqrt(2.7e6/(W*H)))*lv;R.setPixelRatio(pr);R.setSize(W,H,false);const g=Math.min(pr*.8,1.15);bt.setSize(Math.max(8,W*g|0),Math.max(8,H*g|0));const k=pr*(small?.45:.55);rt.setSize(Math.max(8,W*k|0),Math.max(8,H*k|0));bu.px.value.set(1/rt.width,1/rt.height);cam.aspect=W/H};
+const size=()=>{if(!host)return;W=host.clientWidth;H=host.clientHeight;if(!W||!H)return;/* imagine densă, ca mașina să fie netedă; pe ecranele obișnuite se desenează mai mare și se micșorează */
+ const pb=Math.min(Math.max(devicePixelRatio||1,1.5),W<820?2.5:2,Math.sqrt(4.4e6/(W*H))),pr=Math.max(Math.min(pb,1.25),pb*lv);R.setPixelRatio(pr);R.setSize(W,H,false);const g=Math.min(pr*.8,1.25);bt.setSize(Math.max(8,W*g|0),Math.max(8,H*g|0));const k=Math.min(pr*.62,1.3);rt.setSize(Math.max(8,W*k|0),Math.max(8,H*k|0));bu.px.value.set(1/rt.width,1/rt.height);cam.aspect=W/H};
 let dz=0;const ro=new ResizeObserver(()=>{dz=1}),attach=el=>{if(host===el)return;host&&ro.unobserve(host);host=el;el.append(cv);ro.observe(el);size()};
 const drop=(x,z,a)=>{rip[ri].set(x,z,0,a);ri=(ri+1)%RP};
 /* atingerea apei face cercuri */

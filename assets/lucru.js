@@ -32,7 +32,7 @@ function merge(list){
  const a=[1e9,1e9,1e9],z=[-1e9,-1e9,-1e9];for(let i=0;i<v*3;i++){const q=pos[i],k=i%3;if(q<a[k])a[k]=q;if(q>z[k])z[k]=q}
  const s=[(a[0]+z[0])/2,(a[1]+z[1])/2,(a[2]+z[2])/2,0];for(let i=0;i<v;i++)s[3]=Math.max(s[3],(pos[i*3]-s[0])**2+(pos[i*3+1]-s[1])**2+(pos[i*3+2]-s[2])**2);s[3]=Math.sqrt(s[3]);
  return{pos,nor,ao,idx,s}}
-async function model(M,q,byMat){
+async function model(M,q,byMat){q=Math.max(q,.9);
  const B=await unpack(M),by={},o={parts:{}};let c=0;
  for(const e of M.parts){
   if(e.g==='umbra'){const n=e.w*e.h,d=new Uint8Array(n);let s=0;for(let i=0;i<n;i++){s=(s+B[e.a+i])&255;d[i]=s}o.umbra={d,w:e.w,h:e.h,box:e.box};continue}

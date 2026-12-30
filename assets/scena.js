@@ -57,7 +57,7 @@ vec4 hexc(vec2 p){const vec2 s=vec2(1.,1.7320508);vec4 h=floor(vec4(p,p-vec2(.5,
 float hexd(vec2 p){p=abs(p);return max(dot(p,vec2(.5,.8660254)),p.x);}
 `;
 const DEF={ // culoare, metal, rugozitate, lac, emisie
- vopsea_sus:['#0b586c',.66,.25,1],vopsea_jos:['#0b586c',.66,.25,1],geam:['#06090a',.2,.03,1],negru_lucios:['#070809',0,.14,.6],negru_mat:['#0d0f10',0,.62],crom:['#eceef0',1,.07],satin:['#b9bfc4',1,.24],cupru:['#c9743f',1,.24],rost:['#020303',0,.9],
+ vopsea_sus:['#0b586c',.66,.25,1],vopsea_jos:['#0b586c',.66,.25,1],geam:['#06090a',.2,.03,1],negru_lucios:['#070809',0,.14,.6],negru_mat:['#0d0f10',0,.62],crom:['#eceef0',1,.07],satin:['#b9bfc4',1,.24],cupru:['#c9743f',1,.24],rost:['#453c44',0,.9],
  led:['#ffffff',0,.3,0,'#f1f7ff',7],led_mic:['#ffffff',0,.3,0,'#eaf3ff',4],stop:['#5a0508',0,.12,1,'#ff1a10',1.2],clar:['#ffffff',0,0,0],plastic:['#17191b',0,.45],piele:['#7a4526',0,.55],bord:['#121516',0,.6],placuta:['#f2f3f1',0,.4],placuta_text:['#0a0c0d',0,.5],
  cauciuc:['#1a1b1d',0,.74],cauciuc_litere:['#2b2d30',0,.5],polisat:['#e9ecee',1,.2],grafit:['#3a4146',.9,.36],otel:['#c3c8cc',1,.24],fonta:['#4b5054',.75,.52],disc:['#b9bfc4',1,.27],etrier:['#c46a34',.72,.26,1],placute:['#3b3532',0,.85],spate_placuta:['#1b1d1f',.5,.45],burduf:['#17191b',0,.48],arc:['#c9743f',.55,.3,1],alb:['#f1f3f3',0,.45],zinc:['#9aa3a6',1,.38],
  alu_turnat:['#8f999d',.9,.42],alu_fin:['#c2c8cb',1,.26],plastic_n:['#15191b',0,.42],furtun_n:['#181b1d',0,.5],inox:['#b9b4ac',1,.24],inox_cald:['#a58f7c',1,.28],cablu_rosu:['#b3261e',0,.4],baterie:['#1a2428',0,.35],vas:['#d9e2e2',0,.35],gri:['#59636a',.2,.5],auriu:['#c9a35a',1,.3],tabla:['#1c4552',.55,.42],tabla2:['#123340',.4,.5]};
@@ -68,7 +68,7 @@ function material(name,o={}){
  if(d[4]){m.emissive.set(d[4]);m.emissiveIntensity=d[5]}
  if(name==='geam'){m.transparent=true;m.opacity=.93;m.envMapIntensity=.5}
  if(name==='clar'){m.transparent=true;m.opacity=.10;m.color.set('#cfe3e6');m.metalness=.5;m.roughness=.02}
- const u=o.u||{v:{value:1},cut:{value:-99}},off=o.off||new T.Vector3(),car=!!o.car,brush=!o.refl&&name==='disc',grain=!o.refl&&!o.int&&(name==='fonta'||name==='cauciuc');m.userData.u=u;
+ const u=o.u||{v:{value:1},cut:{value:-99}},off=o.off||new T.Vector3(),car=!!o.car,brush=!o.refl&&name==='disc',grain=false;m.userData.u=u;
  m.customProgramCacheKey=()=>[car,brush,grain,!!o.int,!!o.refl].join();
  m.onBeforeCompile=s=>{
   s.uniforms.uV=u.v;s.uniforms.uGl=u.g||{value:0};s.uniforms.uCut=u.cut;s.uniforms.uMir=G.mir;s.uniforms.uScan=G.scan;s.uniforms.uFlip=G.flip;s.uniforms.uEdge=G.edge;s.uniforms.uOff={value:off};
@@ -81,13 +81,13 @@ function material(name,o={}){
    :o.int?`if(vO.z>.0&&vO.x>9.)discard;`:`if(uV<.999){if(uV<.001)discard;vec2 p_=abs(vNo.z)>.6?vO.xy:vec2(vO.z,atan(vO.y,vO.x)*.3);const float S_=52.;vec4 h_=hexc(p_*S_);float d_=uV*1.25-h21(h_.zw)-.12*0.;if(d_<0.)discard;float e_=hexd(h_.xy);glow_=uEdge*(smoothstep(.30,0.,d_)*smoothstep(.34,.5,e_)*1.8+smoothstep(.09,0.,d_)*1.3);}`}`);
   // reflexii corecte și pentru imaginea din podea
   f=f.replace('#include <envmap_physical_pars_fragment>',T.ShaderChunk.envmap_physical_pars_fragment.replace('vec3 worldNormal = inverseTransformDirection( normal, viewMatrix );','vec3 worldNormal = inverseTransformDirection( normal, viewMatrix );worldNormal.y*=uFlip;').replace('reflectVec = inverseTransformDirection( reflectVec, viewMatrix );','reflectVec = inverseTransformDirection( reflectVec, viewMatrix );reflectVec.y*=uFlip;'));
-  f=f.replace('#include <normal_fragment_begin>',T.ShaderChunk.normal_fragment_begin.replace('float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;','float faceDirection = dot(vNormal,vViewPosition)<0. ? -1. : 1.;'));
+  f=f.replace('#include <normal_fragment_begin>',T.ShaderChunk.normal_fragment_begin.replace('float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;','float faceDirection = dot(normalize(vNormal),normalize(vViewPosition))<-.3 ? -1. : 1.;'));
   if(brush)f=f.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-   {float r_=length(vO.xy);if(abs(vNo.z)>.8&&r_>.11){float n_=fract(sin(floor(r_*2600.)*12.9898)*43758.5453)-.5+.6*sin(r_*2100.);vec3 rd=normalize(vec3(vO.xy,0.));normal=normalize(normal+normalMatrix_(rd)*n_*.10);}}`).replace('void main() {','uniform mat3 uNm;vec3 normalMatrix_(vec3 v){return uNm*v;}\nvoid main() {');
+   {float r_=length(vO.xy);if(abs(vNo.z)>.8&&r_>.11){float n_=fract(sin(floor(r_*2600.)*12.9898)*43758.5453)-.5+.6*sin(r_*2100.);vec3 rd=normalize(vec3(vO.xy,0.));normal=normalize(normal+normalMatrix_(rd)*n_*.05*(1.-smoothstep(.25,.8,fwidth(r_*2600.))));}}`).replace('void main() {','uniform mat3 uNm;vec3 normalMatrix_(vec3 v){return uNm*v;}\nvoid main() {');
   if(brush){s.uniforms.uNm={value:new T.Matrix3()};m.userData.nm=s.uniforms.uNm}
   if(grain)f=f.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
    {vec3 g_=fract(sin(vec3(dot(floor(vO*900.),vec3(12.9,78.2,37.7)),dot(floor(vO*900.),vec3(39.3,11.1,83.1)),dot(floor(vO*900.),vec3(73.1,52.2,9.7))))*43758.5)-.5;normal=normalize(normal+g_*.07);}`);
-  f=f.replace('#include <aomap_fragment>',`{float o_=vAo;reflectedLight.indirectDiffuse*=o_;float nv_=saturate(dot(geometry.normal,geometry.viewDir));float so_=computeSpecularOcclusion(nv_,o_,material.roughness);reflectedLight.indirectSpecular*=so_;reflectedLight.directDiffuse*=mix(1.,o_,.55);reflectedLight.directSpecular*=mix(1.,o_,.5);
+  f=f.replace('#include <aomap_fragment>',`{float o_=clamp(vAo,0.,1.);reflectedLight.indirectDiffuse*=o_;float nv_=saturate(dot(geometry.normal,geometry.viewDir));float so_=computeSpecularOcclusion(nv_,o_,material.roughness);reflectedLight.indirectSpecular*=so_;reflectedLight.directDiffuse*=mix(1.,o_,.55);reflectedLight.directSpecular*=mix(1.,o_,.5);
    #ifdef USE_CLEARCOAT
     clearcoatSpecular*=mix(1.,o_,.8);
    #endif
